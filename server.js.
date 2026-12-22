@@ -1,28 +1,21 @@
 
 const express = require("express");
+const path = require("path");
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.json({
-    name: "IAN PRIME HOSTING",
-    status: "ONLINE",
-    message: "Hosting engine is running!"
-  });
-});
+app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/status", (req, res) => {
   res.json({
-    engine: "IAN PRIME",
-    status: "running",
-    version: "1.0.0"
+    name: "IAN PRIME HOSTING",
+    status: "online",
+    engine: "1.0.0"
   });
 });
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`IAN PRIME HOSTING running on port ${PORT}`);
+app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
+  console.log("IAN PRIME HOSTING is running!");
 });
