@@ -1,0 +1,12 @@
+{
+  "name": "ian-prime-hosting",
+  "version": "1.0.0",
+  "description": "IAN PRIME multi-bot hosting engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
